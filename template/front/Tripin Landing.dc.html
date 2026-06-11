@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{font-family:'Poppins',system-ui,sans-serif;color:#18181B;background:#FFFFFF;-webkit-font-smoothing:antialiased;}
+  img{display:block;max-width:100%;}
+  a{text-decoration:none;color:inherit;}
+  button{font-family:inherit;}
+  .container{max-width:1200px;margin:0 auto;padding:0 24px;}
+  .section{padding-block:96px;}
+  @keyframes floatA{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  @keyframes floatB{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+  .tour-card{transition:transform .35s ease, box-shadow .35s ease;}
+  .tour-card:hover{transform:translateY(-6px);box-shadow:0 22px 44px -20px rgba(11,59,51,.30)!important;}
+  .tour-card:hover .tour-img{transform:scale(1.06);}
+  .tour-img{transition:transform .7s cubic-bezier(.2,.6,.2,1);}
+  .cat-pill{transition:border-color .2s ease,background .2s ease,transform .2s ease;}
+  .cat-pill:hover{border-color:#0D9488;background:#F0FDFA;transform:translateY(-3px);}
+  .navlink{transition:color .2s ease;}
+  .navlink:hover{color:#0D9488;}
+  .textlink:hover{color:#0F766E;text-decoration:underline;}
+  .primary-btn{transition:background .2s ease;}
+  .primary-btn:hover{background:#0F766E!important;}
+  .outline-btn{transition:background .2s ease,border-color .2s ease;}
+  .outline-btn:hover{background:#FAFAFA;border-color:#D4D4D8;}
+  .ghost-btn{transition:color .2s ease,gap .2s ease;}
+  .ghost-btn:hover{color:#0F766E;}
+  .white-btn:hover{background:#F0FDFA!important;}
+  .destitem:hover{background:#F0FDFA;}
+  .footlink{transition:color .2s ease;}
+  .footlink:hover{color:#FFFFFF;}
+  .hamburger{display:none;}
+  @media(max-width:860px){
+    .nav-links{display:none!important;}
+    .nav-cta{display:none!important;}
+    .hamburger{display:inline-flex!important;}
+    .hero-grid{flex-direction:column!important;gap:36px!important;}
+    .hero-left{width:100%!important;}
+    .hero-right{width:100%!important;}
+    .hero-photo{height:320px!important;}
+    .section{padding-block:56px!important;}
+    .tour-grid{grid-template-columns:1fr!important;}
+    .steps-grid{grid-template-columns:1fr!important;gap:36px!important;}
+    .why-grid{grid-template-columns:1fr 1fr!important;}
+    .testi-grid{grid-template-columns:1fr!important;}
+    .footer-grid{grid-template-columns:1fr 1fr!important;gap:32px!important;}
+    .cat-strip{overflow-x:auto!important;flex-wrap:nowrap!important;-webkit-overflow-scrolling:touch;padding-bottom:6px;}
+    .cat-pill{flex:0 0 auto!important;min-width:150px;}
+    .h1{font-size:34px!important;line-height:1.18!important;}
+    .search-fields{flex-direction:column!important;align-items:stretch!important;}
+    .secthead{flex-direction:column!important;align-items:flex-start!important;gap:14px!important;}
+    .floatcard{display:none!important;}
+    .cta-h{font-size:30px!important;}
+  }
+  @media(max-width:480px){
+    .why-grid{grid-template-columns:1fr!important;}
+    .footer-grid{grid-template-columns:1fr!important;}
+    .h1{font-size:30px!important;}
+    .container{padding:0 18px;}
+  }
+  /* ---- slider hero + transparent navbar ---- */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:60;background:transparent;border-bottom:1px solid transparent;transition:background .35s ease,border-color .35s ease,box-shadow .35s ease;}
+  .nav.scrolled{background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(8px);border-bottom-color:#E4E4E7;box-shadow:0 6px 24px -16px rgba(24,24,27,.35);}
+  .nav .wordmark{color:#fff;transition:color .35s ease;}
+  .nav.scrolled .wordmark{color:#18181B;}
+  .nav .navlink{color:rgba(255,255,255,.92);}
+  .nav .navlink:hover{color:#fff;}
+  .nav.scrolled .navlink{color:#3F3F46;}
+  .nav.scrolled .navlink:hover{color:#0D9488;}
+  .nav .nav-cta{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.5);color:#fff;}
+  .nav .nav-cta:hover{background:rgba(255,255,255,.26)!important;}
+  .nav.scrolled .nav-cta{background:#fff;border:1px solid #E4E4E7;color:#18181B;}
+  .nav.scrolled .nav-cta:hover{background:#FAFAFA!important;}
+  .nav .hamburger{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);}
+  .nav .hamburger svg{stroke:#fff;}
+  .nav.scrolled .hamburger{border:1px solid #E4E4E7;background:#fff;}
+  .nav.scrolled .hamburger svg{stroke:#18181B;}
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;}
+  .slide.active{opacity:1;}
+  .slide img{width:100%;height:100%;object-fit:cover;display:block;}
+  .slide.active img{animation:kenburns 7.5s ease-out both;}
+  @keyframes kenburns{from{transform:scale(1.09)}to{transform:scale(1)}}
+  .dot{width:32px;height:4px;border-radius:99px;border:none;background:rgba(255,255,255,.42);cursor:pointer;padding:0;transition:background .3s,width .3s;}
+  .dot.active{background:#fff;width:46px;}
+  .herolink:hover{text-decoration:underline;color:#99F6E4!important;}
+  .heroarrow:hover{background:rgba(255,255,255,.26)!important;}
+  @media(max-width:860px){
+    .heroarrow{display:none!important;}
+  }
+</style>
+</helmet>
+
+<div style="background:#FFFFFF;overflow-x:hidden;">
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="{{ navClass }}">
+    <div class="container" style="height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
+      <a href="#" style="display:flex;align-items:center;gap:11px;">
+        <span style="width:38px;height:38px;border-radius:10px;background:#0D9488;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px -4px rgba(13,148,136,.55);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="2.8"></circle><path d="M12 2.4v1.1"></path><path d="m6.3 5.6.8.8"></path><path d="m17.7 5.6-.8.8"></path><path d="M3.4 9.3h1.1"></path><path d="M19.5 9.3h1.1"></path><path d="M3 16.4c1.2.9 2.4.9 3.6 0s2.4-.9 3.6 0 2.4.9 3.6 0 2.4-.9 3.6 0"></path><path d="M3 20c1.2.9 2.4.9 3.6 0s2.4-.9 3.6 0 2.4.9 3.6 0 2.4-.9 3.6 0"></path></svg>
+        </span>
+        <span class="wordmark" style="font-weight:700;font-size:21px;letter-spacing:-.02em;">Tripin</span>
+      </a>
+
+      <nav class="nav-links" style="display:flex;align-items:center;gap:34px;">
+        <a class="navlink" href="#tour" style="font-size:15px;font-weight:500;">Tour</a>
+        <a class="navlink" href="#tentang" style="font-size:15px;font-weight:500;">Tentang</a>
+        <a class="navlink" href="#kontak" style="font-size:15px;font-weight:500;">Kontak</a>
+      </nav>
+
+      <button class="nav-cta outline-btn" style="display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:8px;font-weight:600;font-size:14px;cursor:pointer;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        Cek Booking
+      </button>
+
+      <button class="hamburger" onClick="{{ toggleMenu }}" style="display:none;align-items:center;justify-content:center;width:42px;height:42px;border-radius:8px;cursor:pointer;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg>
+      </button>
+    </div>
+
+    <sc-if value="{{ mobileMenuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="border-top:1px solid #E4E4E7;background:#fff;">
+        <div class="container" style="padding-top:14px;padding-bottom:20px;display:flex;flex-direction:column;gap:6px;">
+          <a onClick="{{ closeMenu }}" href="#tour" style="padding:12px 6px;font-size:16px;font-weight:500;color:#3F3F46;border-bottom:1px solid #F4F4F5;">Tour</a>
+          <a onClick="{{ closeMenu }}" href="#tentang" style="padding:12px 6px;font-size:16px;font-weight:500;color:#3F3F46;border-bottom:1px solid #F4F4F5;">Tentang</a>
+          <a onClick="{{ closeMenu }}" href="#kontak" style="padding:12px 6px;font-size:16px;font-weight:500;color:#3F3F46;border-bottom:1px solid #F4F4F5;">Kontak</a>
+          <button onClick="{{ closeMenu }}" class="primary-btn" style="margin-top:10px;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;border:none;border-radius:8px;background:#0D9488;color:#fff;font-weight:600;font-size:15px;cursor:pointer;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            Cek Booking
+          </button>
+        </div>
+      </div>
+    </sc-if>
+  </header>
+
+  <!-- ============ HERO SLIDER ============ -->
+  <section style="position:relative;min-height:clamp(640px,93vh,920px);overflow:hidden;background:#081E1A;display:flex;align-items:center;">
+
+    <!-- slides -->
+    <div style="position:absolute;inset:0;z-index:0;">
+      <div class="{{ c0 }}"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80" alt="Pantai tropis Indonesia"/></div>
+      <div class="{{ c1 }}"><img src="https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?auto=format&fit=crop&w=1920&q=80" alt="Pantai tropis Indonesia"/></div>
+      <div class="{{ c2 }}"><img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?auto=format&fit=crop&w=1920&q=80" alt="Pantai tropis Indonesia"/></div>
+      <div class="{{ c3 }}"><img src="https://images.unsplash.com/photo-1544550581-5f7ceaf7f992?auto=format&fit=crop&w=1920&q=80" alt="Pantai tropis Indonesia"/></div>
+    </div>
+
+    <!-- overlays for legibility -->
+    <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(100deg, rgba(6,28,24,.85) 0%, rgba(6,28,24,.58) 36%, rgba(6,28,24,.16) 68%, rgba(6,28,24,.34) 100%);"></div>
+    <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(to top, rgba(6,28,24,.6) 0%, rgba(6,28,24,0) 32%);"></div>
+
+    <!-- arrows -->
+    <button onClick="{{ prevSlide }}" class="heroarrow" aria-label="Sebelumnya" style="position:absolute;left:26px;top:50%;transform:translateY(-50%);z-index:4;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+    </button>
+    <button onClick="{{ nextSlide }}" class="heroarrow" aria-label="Berikutnya" style="position:absolute;right:26px;top:50%;transform:translateY(-50%);z-index:4;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+    </button>
+
+    <!-- content -->
+    <div class="container" style="position:relative;z-index:3;width:100%;padding-top:118px;padding-bottom:78px;">
+      <div class="hero-content" style="max-width:660px;">
+        <span style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;backdrop-filter:blur(4px);">
+          <span style="width:7px;height:7px;border-radius:50%;background:#5EEAD4;display:inline-block;"></span>
+          Open trip &amp; private trip se-Indonesia
+        </span>
+
+        <h1 class="h1" style="margin:22px 0 0;font-size:56px;line-height:1.08;font-weight:700;letter-spacing:-.03em;color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.25);">
+          Jelajahi <span style="color:#5EEAD4;">Pulau</span>, Tanpa Ribet
+        </h1>
+
+        <p style="margin:18px 0 0;font-size:18px;line-height:1.6;color:rgba(255,255,255,.86);max-width:480px;">
+          Booking tour pantai &amp; pulau tropis Indonesia plus sewa perlengkapan snorkeling — semua dalam satu tempat.
+        </p>
+
+        <!-- SEARCH CARD -->
+          <div ref="{{ setSearchRef }}" style="margin-top:30px;background:#fff;border:1px solid #E4E4E7;border-radius:16px;padding:16px;box-shadow:0 18px 40px -22px rgba(24,24,27,.22);">
+            <div class="search-fields" style="display:flex;align-items:flex-end;gap:12px;">
+
+              <div style="flex:1;min-width:0;position:relative;">
+                <label style="display:block;font-size:12px;font-weight:600;color:#71717A;margin:0 0 6px 2px;">Tujuan</label>
+                <button onClick="{{ toggleDest }}" style="width:100%;height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 13px;border:1px solid #E4E4E7;border-radius:8px;background:#fff;cursor:pointer;font-size:14px;font-weight:500;color:#18181B;">
+                  <span style="display:flex;align-items:center;gap:8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;"><path d="M20 10c0 4.4-8 12-8 12s-8-7.6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    {{ dest }}
+                  </span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A1A1AA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;"><path d="m6 9 6 6 6-6"></path></svg>
+                </button>
+
+                <sc-if value="{{ destOpen }}" hint-placeholder-val="{{ false }}">
+                  <div style="position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:30;background:#fff;border:1px solid #E4E4E7;border-radius:10px;box-shadow:0 20px 44px -16px rgba(24,24,27,.30);padding:6px;max-height:280px;overflow:auto;">
+                    <sc-for list="{{ destinations }}" as="d" hint-placeholder-count="5">
+                      <button class="destitem" onClick="{{ d.onClick }}" style="width:100%;display:flex;align-items:center;gap:10px;padding:10px 11px;border:none;background:transparent;border-radius:7px;cursor:pointer;font-size:14px;font-weight:500;color:#27272A;text-align:left;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A1A1AA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.4-8 12-8 12s-8-7.6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        {{ d.name }}
+                      </button>
+                    </sc-for>
+                  </div>
+                </sc-if>
+              </div>
+
+              <div style="flex:1;min-width:0;">
+                <label style="display:block;font-size:12px;font-weight:600;color:#71717A;margin:0 0 6px 2px;">Tanggal</label>
+                <button style="width:100%;height:44px;display:flex;align-items:center;gap:8px;padding:0 13px;border:1px solid #E4E4E7;border-radius:8px;background:#fff;cursor:pointer;font-size:14px;font-weight:500;color:#71717A;">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h18"></path></svg>
+                  Pilih tanggal
+                </button>
+              </div>
+
+              <button class="primary-btn" style="flex:0 0 auto;height:44px;padding:0 22px;display:inline-flex;align-items:center;gap:8px;border:none;border-radius:8px;background:#0D9488;color:#fff;font-weight:600;font-size:15px;cursor:pointer;box-shadow:0 8px 20px -8px rgba(13,148,136,.6);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                Cari Trip
+              </button>
+            </div>
+          </div>
+
+          <div style="margin-top:16px;font-size:14px;color:rgba(255,255,255,.78);display:flex;flex-wrap:wrap;gap:7px;align-items:center;">
+            <span style="font-weight:500;">Populer:</span>
+            <a class="herolink" href="#tour" style="color:#5EEAD4;font-weight:600;">Pahawang</a>
+            <span style="color:rgba(255,255,255,.4);">·</span>
+            <a class="herolink" href="#tour" style="color:#5EEAD4;font-weight:600;">Harapan</a>
+            <span style="color:rgba(255,255,255,.4);">·</span>
+            <a class="herolink" href="#tour" style="color:#5EEAD4;font-weight:600;">Pari</a>
+          </div>
+
+          <!-- slider controls -->
+          <div style="margin-top:40px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:9px;">
+              <button class="{{ dc0 }}" onClick="{{ onDot0 }}" aria-label="Slide 1"></button>
+              <button class="{{ dc1 }}" onClick="{{ onDot1 }}" aria-label="Slide 2"></button>
+              <button class="{{ dc2 }}" onClick="{{ onDot2 }}" aria-label="Slide 3"></button>
+              <button class="{{ dc3 }}" onClick="{{ onDot3 }}" aria-label="Slide 4"></button>
+            </div>
+            <span style="display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:500;color:rgba(255,255,255,.82);">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5EEAD4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.4-8 12-8 12s-8-7.6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              {{ curLoc }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KATEGORI STRIP ============ -->
+  <section style="background:#FFFFFF;">
+    <div class="container" style="padding-bottom:8px;">
+      <div class="cat-strip" style="display:flex;gap:16px;flex-wrap:wrap;">
+        <div class="cat-pill" style="flex:1;display:flex;align-items:center;gap:13px;padding:16px 18px;border:1px solid #E4E4E7;border-radius:14px;background:#fff;cursor:pointer;">
+          <span style="width:44px;height:44px;border-radius:11px;background:#F0FDFA;display:flex;align-items:center;justify-content:center;flex:0 0 auto;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.9.7 1.8.7 2.7 0s1.8-.7 2.7 0 1.8.7 2.7 0 1.8-.7 2.7 0 1.8.7 2.7 0 1.8-.7 2.7 0"></path><path d="M2 12c.9.7 1.8.7 2.7 0s1.8-.7 2.7 0 1.8.7 2.7 0 1.8-.7 2.7 0 1.8.7 2.7 0 1.8-.7 2.7 0"></path><path d="M2 18c.9.7 1.8.7 2.7 0s1.8-.7 2.7 0 1.8.7 2.7 0 1.8-.7 2.7 0 1.8.7 2.7 0 1.8-.7 2.7 0"></path></svg>
+          </span>
+          <div style="line-height:1.3;">
+            <div style="font-size:15px;font-weight:600;color:#18181B;">Snorkeling</div>
+            <div style="font-size:12.5px;color:#71717A;">Spot terumbu terbaik</div>
+          </div>
+        </div>
+
+        <div class="cat-pill" style="flex:1;display:flex;align-items:center;gap:13px;padding:16px 18px;border:1px solid #E4E4E7;border-radius:14px;background:#fff;cursor:pointer;">
+          <span style="width:44px;height:44px;border-radius:11px;background:#F0FDFA;display:flex;align-items:center;justify-content:center;flex:0 0 auto;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+          </span>
+          <div style="line-height:1.3;">
+            <div style="font-size:15px;font-weight:600;color:#18181B;">Island Hopping</div>
+            <div style="font-size:12.5px;color:#71717A;">Loncat antar pulau</div>
+          </div>
+        </div>
+
+        <div class="cat-pill" style="flex:1;display:flex;align-items:center;gap:13px;padding:16px 18px;border:1px solid #E4E4E7;border-radius:14px;background:#fff;cursor:pointer;">
+          <span style="width:44px;height:44px;border-radius:11px;background:#F0FDFA;display:flex;align-items:center;justify-content:center;flex:0 0 auto;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10V2"></path><path d="m4.9 10.9 1.4 1.4"></path><path d="M2 18h2"></path><path d="M20 18h2"></path><path d="m19.1 10.9-1.4 1.4"></path><path d="M22 22H2"></path><path d="m8 6 4-4 4 4"></path><path d="M16 18a4 4 0 0 0-8 0"></path></svg>
+          </span>
+          <div style="line-height:1.3;">
+            <div style="font-size:15px;font-weight:600;color:#18181B;">Sunset Trip</div>
+            <div style="font-size:12.5px;color:#71717A;">Senja di tengah laut</div>
+          </div>
+        </div>
+
+        <div class="cat-pill" style="flex:1;display:flex;align-items:center;gap:13px;padding:16px 18px;border:1px solid #E4E4E7;border-radius:14px;background:#fff;cursor:pointer;">
+          <span style="width:44px;height:44px;border-radius:11px;background:#F0FDFA;display:flex;align-items:center;justify-content:center;flex:0 0 auto;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"></path><path d="M5 12H2a10 10 0 0 0 20 0h-3"></path><circle cx="12" cy="5" r="3"></circle></svg>
+          </span>
+          <div style="line-height:1.3;">
+            <div style="font-size:15px;font-weight:600;color:#18181B;">Private Charter</div>
+            <div style="font-size:12.5px;color:#71717A;">Sewa kapal sendiri</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TOUR UNGGULAN ============ -->
+  <section id="tour" class="section" style="background:#FFFFFF;">
+    <div class="container">
+      <div class="secthead" style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:40px;">
+        <div>
+          <h2 style="margin:0;font-size:32px;font-weight:700;letter-spacing:-.02em;color:#18181B;">Tour Unggulan</h2>
+          <p style="margin:10px 0 0;font-size:16px;color:#71717A;">Trip paling dicari bulan ini, siap kamu pesan.</p>
+        </div>
+        <a class="ghost-btn" href="#" style="display:inline-flex;align-items:center;gap:6px;color:#0D9488;font-weight:600;font-size:15px;">
+          Lihat semua
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+        </a>
+      </div>
+
+      <div class="tour-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:26px;">
+
+        <!-- CARD 1 -->
+        <article class="tour-card" style="border:1px solid #E4E4E7;border-radius:18px;overflow:hidden;background:#fff;">
+          <div style="position:relative;height:215px;overflow:hidden;background:#F0FDFA;">
+            <img class="tour-img" src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80" alt="Snorkeling Pahawang" style="width:100%;height:100%;object-fit:cover;"/>
+            <span style="position:absolute;top:12px;left:12px;background:rgba(240,253,250,.95);color:#0D9488;border:1px solid #CCFBF1;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;">Snorkeling</span>
+            <span style="position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:5px;background:#F59E0B;color:#fff;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;box-shadow:0 6px 14px -6px rgba(245,158,11,.7);">Sisa 4 seat</span>
+          </div>
+          <div style="padding:18px;">
+            <h3 style="margin:0;font-size:17.5px;font-weight:600;color:#18181B;">Open Trip Pulau Pahawang</h3>
+            <div style="display:flex;align-items:center;gap:14px;margin-top:10px;font-size:13px;color:#71717A;">
+              <span style="display:inline-flex;align-items:center;gap:5px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A1A1AA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>1 hari</span>
+              <span style="display:inline-flex;align-items:center;gap:5px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A1A1AA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.4-8 12-8 12s-8-7.6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>Dermaga Ketapang</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:10px;font-size:13.5px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.5" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <span style="font-weight:600;color:#18181B;">4.8</span>
+              <span style="color:#71717A;">· 120 ulasan</span>
+            </div>
+            <div style="height:1px;background:#F4F4F5;margin:16px 0;"></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div style="line-height:1.1;">
+                <span style="font-size:12px;color:#71717A;">mulai</span><br/>
+                <span style="font-size:19px;font-weight:700;color:#0D9488;">Rp 350.000</span><span style="font-size:13px;color:#71717A;font-weight:500;">/pax</span>
+              </div>
+              <button class="ghost-btn" style="display:inline-flex;align-items:center;gap:5px;background:transparent;border:none;color:#0D9488;font-weight:600;font-size:14px;cursor:pointer;">Lihat<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 2 -->
+        <article class="tour-card" style="border:1px solid #E4E4E7;border-radius:18px;overflow:hidden;background:#fff;">
+          <div style="position:relative;height:215px;overflow:hidden;background:#F0FDFA;">
+            <img class="tour-img" src="https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?auto=format&fit=crop&w=800&q=80" alt="Island hopping Kepulauan Seribu" style="width:100%;height:100%;object-fit:cover;"/>
+            <span style="position:absolute;top:12px;left:12px;background:rgba(240,253,250,.95);color:#0D9488;border:1px solid #CCFBF1;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;">Island Hopping</span>
+            <span style="position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:5px;background:#F59E0B;color:#fff;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;box-shadow:0 6px 14px -6px rgba(245,158,11,.7);">Sisa 8 seat</span>
+          </div>
+          <div style="padding:18px;">
+            <h3 style="margin:0;font-size:17.5px;font-weight:600;color:#18181B;">Kepulauan Seribu — Harapan</h3>
+            <div style="display:flex;align-items:center;gap:14px;margin-top:10px;font-size:13px;color:#71717A;">
+              <span style="display:inline-flex;align-items:center;gap:5px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A1A1AA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>2 hari 1 malam</span>
+              <span style="display:inline-flex;align-items:center;gap:5px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A1A1AA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.4-8 12-8 12s-8-7.6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>Marina Ancol</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:10px;font-size:13.5px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.5" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <span style="font-weight:600;color:#18181B;">4.9</span>
+              <span style="color:#71717A;">· 86 ulasan</span>
+            </div>
+            <div style="height:1px;background:#F4F4F5;margin:16px 0;"></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div style="line-height:1.1;">
+                <span style="font-size:12px;color:#71717A;">mulai</span><br/>
+                <span style="font-size:19px;font-weight:700;color:#0D9488;">Rp 750.000</span><span style="font-size:13px;color:#71717A;font-weight:500;">/pax</span>
+              </div>
+              <button class="ghost-btn" style="display:inline-flex;align-items:center;gap:5px;background:transparent;border:none;color:#0D9488;font-weight:600;font-size:14px;cursor:pointer;">Lihat<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 3 -->
+        <article class="tour-card" style="border:1px solid #E4E4E7;border-radius:18px;overflow:hidden;background:#fff;">
+          <div style="position:relative;height:215px;overflow:hidden;background:#F0FDFA;">
+            <img class="tour-img" src="https://images.unsplash.com/photo-1495954484750-af469f2f9be5?auto=format&fit=crop&w=800&q=80" alt="Sunset trip Pulau Pari" style="width:100%;height:100%;object-fit:cover;"/>
+            <span style="position:absolute;top:12px;left:12px;background:rgba(240,253,250,.95);color:#0D9488;border:1px solid #CCFBF1;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;">Sunset Trip</span>
+            <span style="position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:5px;background:#F59E0B;color:#fff;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;box-shadow:0 6px 14px -6px rgba(245,158,11,.7);">Sisa 2 seat</span>
+          </div>
+          <div style="padding:18px;">
+            <h3 style="margin:0;font-size:17.5px;font-weight:600;color:#18181B;">Sunset &amp; Snorkel Pulau Pari</h3>
+            <div style="display:flex;align-items:center;gap:14px;margin-top:10px;font-size:13px;color:#71717A;">
+              <span style="display:inline-flex;align-items:center;gap:5px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A1A1AA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>1 hari</span>
+              <span style="display:inline-flex;align-items:center;gap:5px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A1A1AA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.4-8 12-8 12s-8-7.6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>Dermaga Pari</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:10px;font-size:13.5px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.5" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <span style="font-weight:600;color:#18181B;">4.7</span>
+              <span style="color:#71717A;">· 64 ulasan</span>
+            </div>
+            <div style="height:1px;background:#F4F4F5;margin:16px 0;"></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div style="line-height:1.1;">
+                <span style="font-size:12px;color:#71717A;">mulai</span><br/>
+                <span style="font-size:19px;font-weight:700;color:#0D9488;">Rp 425.000</span><span style="font-size:13px;color:#71717A;font-weight:500;">/pax</span>
+              </div>
+              <button class="ghost-btn" style="display:inline-flex;align-items:center;gap:5px;background:transparent;border:none;color:#0D9488;font-weight:600;font-size:14px;cursor:pointer;">Lihat<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARA PESAN ============ -->
+  <section id="tentang" class="section" style="background:#F0FDFA;">
+    <div class="container">
+      <div style="text-align:center;max-width:560px;margin:0 auto 48px;">
+        <h2 style="margin:0;font-size:32px;font-weight:700;letter-spacing:-.02em;color:#18181B;">Cara Pesan</h2>
+        <p style="margin:10px 0 0;font-size:16px;color:#52525B;">Tiga langkah simpel dari rebahan sampai nyebur ke laut.</p>
+      </div>
+
+      <div class="steps-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;">
+        <div style="text-align:center;padding:0 12px;">
+          <div style="position:relative;width:72px;height:72px;margin:0 auto;border-radius:20px;background:#0D9488;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 28px -12px rgba(13,148,136,.6);">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <span style="position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid #CCFBF1;color:#0D9488;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">1</span>
+          </div>
+          <h3 style="margin:20px 0 0;font-size:18px;font-weight:600;color:#18181B;">Pilih Trip</h3>
+          <p style="margin:8px auto 0;font-size:14.5px;color:#52525B;max-width:280px;line-height:1.55;">Cari tujuan, tanggal, dan tipe trip yang pas buat kamu.</p>
+        </div>
+
+        <div style="text-align:center;padding:0 12px;">
+          <div style="position:relative;width:72px;height:72px;margin:0 auto;border-radius:20px;background:#0D9488;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 28px -12px rgba(13,148,136,.6);">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h18"></path><path d="m9 16 2 2 4-4"></path></svg>
+            <span style="position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid #CCFBF1;color:#0D9488;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">2</span>
+          </div>
+          <h3 style="margin:20px 0 0;font-size:18px;font-weight:600;color:#18181B;">Booking &amp; Bayar</h3>
+          <p style="margin:8px auto 0;font-size:14.5px;color:#52525B;max-width:280px;line-height:1.55;">Amankan seat dengan pembayaran aman lewat QRIS atau transfer.</p>
+        </div>
+
+        <div style="text-align:center;padding:0 12px;">
+          <div style="position:relative;width:72px;height:72px;margin:0 auto;border-radius:20px;background:#0D9488;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 28px -12px rgba(13,148,136,.6);">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path><path d="M19.4 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.9 5.3 2.8 7.8"></path><path d="M12 10V5"></path><path d="M12 2v1"></path></svg>
+            <span style="position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid #CCFBF1;color:#0D9488;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;">3</span>
+          </div>
+          <h3 style="margin:20px 0 0;font-size:18px;font-weight:600;color:#18181B;">Berangkat</h3>
+          <p style="margin:8px auto 0;font-size:14.5px;color:#52525B;max-width:280px;line-height:1.55;">Datang ke meeting point, sisanya pemandu lokal yang urus.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KENAPA TRIPIN ============ -->
+  <section class="section" style="background:#FFFFFF;">
+    <div class="container">
+      <div style="max-width:560px;margin:0 0 44px;">
+        <h2 style="margin:0;font-size:32px;font-weight:700;letter-spacing:-.02em;color:#18181B;">Kenapa Tripin</h2>
+        <p style="margin:10px 0 0;font-size:16px;color:#71717A;">Hal-hal kecil yang bikin liburanmu tenang dari awal sampai pulang.</p>
+      </div>
+
+      <div class="why-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;">
+        <div style="padding:4px;">
+          <span style="width:48px;height:48px;border-radius:12px;background:#F0FDFA;display:flex;align-items:center;justify-content:center;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.7 8.9a1 1 0 0 1-.7 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.5 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          </span>
+          <h3 style="margin:16px 0 0;font-size:16.5px;font-weight:600;color:#18181B;">Pembayaran Aman</h3>
+          <p style="margin:7px 0 0;font-size:14px;color:#71717A;line-height:1.55;">Transaksi terenkripsi, refund jelas kalau trip batal.</p>
+        </div>
+
+        <div style="padding:4px;">
+          <span style="width:48px;height:48px;border-radius:12px;background:#F0FDFA;display:flex;align-items:center;justify-content:center;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          </span>
+          <h3 style="margin:16px 0 0;font-size:16.5px;font-weight:600;color:#18181B;">Jadwal Pasti</h3>
+          <p style="margin:7px 0 0;font-size:14px;color:#71717A;line-height:1.55;">Keberangkatan terkonfirmasi, tanpa drama jam karet.</p>
+        </div>
+
+        <div style="padding:4px;">
+          <span style="width:48px;height:48px;border-radius:12px;background:#F0FDFA;display:flex;align-items:center;justify-content:center;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.7a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7z"></path><path d="M12 22V12"></path><path d="m3.3 7 8.7 5 8.7-5"></path></svg>
+          </span>
+          <h3 style="margin:16px 0 0;font-size:16.5px;font-weight:600;color:#18181B;">Perlengkapan Lengkap</h3>
+          <p style="margin:7px 0 0;font-size:14px;color:#71717A;line-height:1.55;">Sewa snorkel, life vest, dan kamera underwater sekalian.</p>
+        </div>
+
+        <div style="padding:4px;">
+          <span style="width:48px;height:48px;border-radius:12px;background:#F0FDFA;display:flex;align-items:center;justify-content:center;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.9"></path><path d="M16 3.1a4 4 0 0 1 0 7.8"></path></svg>
+          </span>
+          <h3 style="margin:16px 0 0;font-size:16.5px;font-weight:600;color:#18181B;">Pemandu Lokal</h3>
+          <p style="margin:7px 0 0;font-size:14px;color:#71717A;line-height:1.55;">Guide ramah yang hafal spot foto dan terumbu terbaik.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONI ============ -->
+  <section class="section" style="background:#FAFAFA;border-top:1px solid #F4F4F5;">
+    <div class="container">
+      <div style="text-align:center;max-width:560px;margin:0 auto 44px;">
+        <h2 style="margin:0;font-size:32px;font-weight:700;letter-spacing:-.02em;color:#18181B;">Kata Mereka</h2>
+        <p style="margin:10px 0 0;font-size:16px;color:#71717A;">Ribuan traveler sudah berlayar bareng Tripin.</p>
+      </div>
+
+      <div class="testi-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;">
+        <div style="background:#fff;border:1px solid #E4E4E7;border-radius:16px;padding:24px;">
+          <div style="display:flex;gap:3px;margin-bottom:14px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.5" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.5" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.5" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.5" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.5" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          </div>
+          <p style="margin:0;font-size:15px;line-height:1.65;color:#27272A;">"Pahawang-nya jernih banget, guide-nya sat-set dan ramah. Booking gampang, harga sesuai. Pasti balik lagi!"</p>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:18px;">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Sarah" style="width:42px;height:42px;border-radius:50%;object-fit:cover;"/>
+            <div style="line-height:1.3;">
+              <div style="font-size:14.5px;font-weight:600;color:#18181B;">Sarah Wijaya</div>
+              <div style="font-size:12.5px;color:#71717A;">Trip Pahawang · Jakarta</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #E4E4E7;border-radius:16px;padding:24px;">
+          <div style="display:flex;gap:3px;margin-bottom:14px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.5" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.5" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.5" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.5" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.5" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          </div>
+          <p style="margin:0;font-size:15px;line-height:1.65;color:#27272A;">"Private charter buat ulang tahun pacar, dapet sunset terbaik seumur hidup. Tim Tripin detail dan on-time."</p>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:18px;">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Budi" style="width:42px;height:42px;border-radius:50%;object-fit:cover;"/>
+            <div style="line-height:1.3;">
+              <div style="font-size:14.5px;font-weight:600;color:#18181B;">Budi Prasetyo</div>
+              <div style="font-size:12.5px;color:#71717A;">Private Charter · Bandung</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #E4E4E7;border-radius:16px;padding:24px;">
+          <div style="display:flex;gap:3px;margin-bottom:14px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.5" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.5" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.5" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.5" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="1.5" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          </div>
+          <p style="margin:0;font-size:15px;line-height:1.65;color:#27272A;">"Solo traveler aman bareng open trip Tripin. Ketemu temen baru, alat snorkel lengkap, semua well-organized."</p>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:18px;">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Maria" style="width:42px;height:42px;border-radius:50%;object-fit:cover;"/>
+            <div style="line-height:1.3;">
+              <div style="font-size:14.5px;font-weight:600;color:#18181B;">Maria Kusuma</div>
+              <div style="font-size:12.5px;color:#71717A;">Open Trip Pari · Surabaya</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA STRIP ============ -->
+  <section style="background:#0B3B33;position:relative;overflow:hidden;">
+    <svg viewBox="0 0 1440 320" preserveAspectRatio="none" style="position:absolute;bottom:0;left:0;width:100%;height:100%;opacity:.08;pointer-events:none;" fill="none" stroke="#fff" stroke-width="2">
+      <path d="M0 240c120-40 240-40 360 0s240 40 360 0 240-40 360 0 240 40 360 0"></path>
+      <path d="M0 280c120-40 240-40 360 0s240 40 360 0 240-40 360 0 240 40 360 0"></path>
+      <path d="M0 200c120-40 240-40 360 0s240 40 360 0 240-40 360 0 240 40 360 0"></path>
+    </svg>
+    <div class="container" style="position:relative;padding-block:72px;text-align:center;">
+      <h2 class="cta-h" style="margin:0;font-size:38px;font-weight:700;letter-spacing:-.02em;color:#fff;">Siap berangkat?</h2>
+      <p style="margin:14px auto 0;font-size:17px;color:#A7F3D0;max-width:480px;">Pilih trip impianmu hari ini — seat terbatas, laut menanti.</p>
+      <button class="white-btn" style="margin-top:28px;display:inline-flex;align-items:center;gap:9px;height:50px;padding:0 26px;border:none;border-radius:10px;background:#fff;color:#0D9488;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 18px 40px -16px rgba(0,0,0,.5);">
+        Jelajahi Semua Trip
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0D9488" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer id="kontak" style="background:#0B3B33;border-top:1px solid rgba(255,255,255,.08);">
+    <div class="container" style="padding-top:64px;padding-bottom:36px;">
+      <div class="footer-grid" style="display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;">
+        <div>
+          <div style="display:flex;align-items:center;gap:11px;">
+            <span style="width:38px;height:38px;border-radius:10px;background:#0D9488;display:flex;align-items:center;justify-content:center;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="2.8"></circle><path d="M12 2.4v1.1"></path><path d="m6.3 5.6.8.8"></path><path d="m17.7 5.6-.8.8"></path><path d="M3.4 9.3h1.1"></path><path d="M19.5 9.3h1.1"></path><path d="M3 16.4c1.2.9 2.4.9 3.6 0s2.4-.9 3.6 0 2.4.9 3.6 0 2.4-.9 3.6 0"></path><path d="M3 20c1.2.9 2.4.9 3.6 0s2.4-.9 3.6 0 2.4.9 3.6 0 2.4-.9 3.6 0"></path></svg>
+            </span>
+            <span style="font-weight:700;font-size:21px;color:#fff;letter-spacing:-.02em;">Tripin</span>
+          </div>
+          <p style="margin:16px 0 0;font-size:14px;line-height:1.6;color:#7FCBBC;max-width:280px;">Platform booking tour pantai &amp; pulau Indonesia. Open trip, private trip, dan sewa perlengkapan snorkeling.</p>
+          <a href="#" style="margin-top:18px;display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:11px 15px;color:#fff;font-size:14px;font-weight:600;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>
+            WhatsApp 0812-3456-7890
+          </a>
+        </div>
+
+        <div>
+          <div style="font-size:13px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px;">Perusahaan</div>
+          <div style="display:flex;flex-direction:column;gap:11px;">
+            <a class="footlink" href="#" style="font-size:14px;color:#7FCBBC;">Tentang Kami</a>
+            <a class="footlink" href="#" style="font-size:14px;color:#7FCBBC;">Karier</a>
+            <a class="footlink" href="#" style="font-size:14px;color:#7FCBBC;">Blog Perjalanan</a>
+            <a class="footlink" href="#" style="font-size:14px;color:#7FCBBC;">Mitra Trip</a>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:13px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px;">Bantuan</div>
+          <div style="display:flex;flex-direction:column;gap:11px;">
+            <a class="footlink" href="#" style="font-size:14px;color:#7FCBBC;">Pusat Bantuan</a>
+            <a class="footlink" href="#" style="font-size:14px;color:#7FCBBC;">Cara Booking</a>
+            <a class="footlink" href="#" style="font-size:14px;color:#7FCBBC;">Kebijakan Refund</a>
+            <a class="footlink" href="#" style="font-size:14px;color:#7FCBBC;">Syarat &amp; Ketentuan</a>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:13px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px;">Sosial</div>
+          <div style="display:flex;flex-direction:column;gap:11px;">
+            <a class="footlink" href="#" style="font-size:14px;color:#7FCBBC;">Instagram</a>
+            <a class="footlink" href="#" style="font-size:14px;color:#7FCBBC;">TikTok</a>
+            <a class="footlink" href="#" style="font-size:14px;color:#7FCBBC;">YouTube</a>
+            <a class="footlink" href="#" style="font-size:14px;color:#7FCBBC;">Newsletter</a>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:1px;background:rgba(255,255,255,.1);margin:40px 0 24px;"></div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;">
+        <span style="font-size:13px;color:#5EA796;">© 2026 Tripin. Semua hak dilindungi.</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:12px;color:#5EA796;margin-right:4px;">Pembayaran:</span>
+          <span style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:5px 10px;font-size:11px;font-weight:700;color:#fff;">QRIS</span>
+          <span style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:5px 10px;font-size:11px;font-weight:700;color:#fff;">VISA</span>
+          <span style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:5px 10px;font-size:11px;font-weight:700;color:#fff;">BCA</span>
+          <span style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:5px 10px;font-size:11px;font-weight:700;color:#fff;">GoPay</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { mobileMenuOpen: false, destOpen: false, dest: 'Semua tujuan', slide: 0, scrolled: false };
+  DESTS = ['Semua tujuan', 'Pulau Pahawang', 'Kepulauan Seribu', 'Pulau Pari', 'Karimunjawa', 'Nusa Penida', 'Gili Trawangan'];
+  SLIDES = [
+    { img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80', loc: 'Pulau Pahawang · Lampung' },
+    { img: 'https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?auto=format&fit=crop&w=1920&q=80', loc: 'Kepulauan Seribu · Jakarta' },
+    { img: 'https://images.unsplash.com/photo-1559827260-dc66d52bef19?auto=format&fit=crop&w=1920&q=80', loc: 'Pulau Pari · Kep. Seribu' },
+    { img: 'https://images.unsplash.com/photo-1544550581-5f7ceaf7f992?auto=format&fit=crop&w=1920&q=80', loc: 'Karimunjawa · Jawa Tengah' },
+  ];
+
+  componentDidMount() {
+    this._onDoc = (e) => {
+      if (this.state.destOpen && this.searchRef && !this.searchRef.contains(e.target)) {
+        this.setState({ destOpen: false });
+      }
+    };
+    document.addEventListener('mousedown', this._onDoc);
+
+    this._onScroll = () => {
+      const s = window.scrollY > 40;
+      if (s !== this.state.scrolled) this.setState({ scrolled: s });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+
+    this._timer = setInterval(() => {
+      this.setState(st => ({ slide: (st.slide + 1) % this.SLIDES.length }));
+    }, 6000);
+  }
+  componentWillUnmount() {
+    document.removeEventListener('mousedown', this._onDoc);
+    window.removeEventListener('scroll', this._onScroll);
+    clearInterval(this._timer);
+  }
+  _go(i) {
+    const n = this.SLIDES.length;
+    this.setState({ slide: ((i % n) + n) % n });
+    clearInterval(this._timer);
+    this._timer = setInterval(() => {
+      this.setState(st => ({ slide: (st.slide + 1) % this.SLIDES.length }));
+    }, 6000);
+  }
+
+  renderVals() {
+    const cur = this.state.slide;
+    return {
+      mobileMenuOpen: this.state.mobileMenuOpen,
+      destOpen: this.state.destOpen,
+      dest: this.state.dest,
+      navClass: (this.state.scrolled || this.state.mobileMenuOpen) ? 'nav scrolled' : 'nav',
+      c0: cur === 0 ? 'slide active' : 'slide', c1: cur === 1 ? 'slide active' : 'slide', c2: cur === 2 ? 'slide active' : 'slide', c3: cur === 3 ? 'slide active' : 'slide',
+      dc0: cur === 0 ? 'dot active' : 'dot', dc1: cur === 1 ? 'dot active' : 'dot', dc2: cur === 2 ? 'dot active' : 'dot', dc3: cur === 3 ? 'dot active' : 'dot',
+      onDot0: () => this._go(0), onDot1: () => this._go(1), onDot2: () => this._go(2), onDot3: () => this._go(3),
+      curLoc: this.SLIDES[cur].loc,
+      nextSlide: () => this._go(cur + 1),
+      prevSlide: () => this._go(cur - 1),
+      toggleMenu: () => this.setState(s => ({ mobileMenuOpen: !s.mobileMenuOpen })),
+      closeMenu: () => this.setState({ mobileMenuOpen: false }),
+      toggleDest: () => this.setState(s => ({ destOpen: !s.destOpen })),
+      setSearchRef: (el) => { this.searchRef = el; },
+      destinations: this.DESTS.map(name => ({
+        name,
+        onClick: () => this.setState({ dest: name, destOpen: false })
+      })),
+    };
+  }
+}
+</script>
+</body>
+</html>

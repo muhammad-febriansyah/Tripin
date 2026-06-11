@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tripin — Website Publik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<template id="__bundler_thumbnail">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <rect width="100" height="100" fill="#0C4A6E"/>
+    <circle cx="50" cy="50" r="26" fill="none" stroke="#0D9488" stroke-width="3"/>
+    <circle cx="58" cy="52" r="7" fill="#F59E0B"/>
+    <path d="M30 60 L44 44 L52 54 L62 46 L72 60 Z" fill="#0D9488"/>
+    <path d="M26 64 C36 60 44 68 54 64 C62 61 68 66 76 63" fill="none" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+</template>
+<style>
+  html,body{margin:0;padding:0;background:#f0eee9;}
+  *{ -webkit-font-smoothing:antialiased; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="tripin-base.jsx"></script>
+<script type="text/babel" src="pub-shared.jsx"></script>
+<script type="text/babel" src="page-home.jsx"></script>
+<script type="text/babel" src="page-list.jsx"></script>
+<script type="text/babel" src="page-detail.jsx"></script>
+<script type="text/babel" src="page-booking.jsx"></script>
+<script type="text/babel" src="page-misc.jsx"></script>
+<script type="text/babel" src="page-admin.jsx"></script>
+<script type="text/babel">
+const A = DCArtboard;
+function App() {
+  return (
+    <DesignCanvas>
+      <DCSection id="home" title="Beranda" subtitle="Halaman utama publik — desktop 1440 & mobile 390">
+        <A id="home-d" label="Home · Desktop" width={1440} height={2469}><HomeDesktop/></A>
+        <A id="home-m" label="Home · Mobile" width={390} height={1996}><HomeMobile/></A>
+      </DCSection>
+
+      <DCSection id="tour" title="Daftar & Detail Tour" subtitle="List trip, empty state, halaman detail (2 tab) & mobile">
+        <A id="list" label="List Tour · Desktop" width={1440} height={1556}><ListTour/></A>
+        <A id="list-empty" label="List Tour · Empty State" width={1440} height={1098}><ListTourEmpty/></A>
+        <A id="detail" label="Detail Tour · Deskripsi + Jadwal" width={1440} height={2255}><DetailTour/></A>
+        <A id="detail-tabs" label="Detail Tour · Itinerary + Fasilitas" width={1440} height={1916}><DetailTourTabs/></A>
+        <A id="detail-m" label="Detail · Mobile" width={390} height={1179}><DetailMobile/></A>
+      </DCSection>
+
+      <DCSection id="booking" title="Wizard Booking" subtitle="5 langkah pemesanan + ringkasan biaya sticky · mobile compact">
+        <A id="b1" label="Step 1 · Jadwal & Pax" width={1440} height={953}><Step1/></A>
+        <A id="b2" label="Step 2 · Penumpang" width={1440} height={830}><Step2/></A>
+        <A id="b3" label="Step 3 · Sewa Barang" width={1440} height={773}><Step3/></A>
+        <A id="b4" label="Step 4 · Data Pemesan & Skema" width={1440} height={857}><Step4/></A>
+        <A id="b5" label="Step 5 · Metode Pembayaran" width={1440} height={674}><Step5/></A>
+        <A id="b-m1" label="Step 1 · Mobile" width={390} height={877}><BookingMobile1/></A>
+        <A id="b-m3" label="Step 3 · Mobile" width={390} height={680}><BookingMobile3/></A>
+      </DCSection>
+
+      <DCSection id="payment" title="Pembayaran & Cek Booking" subtitle="Instruksi bayar (QRIS / Transfer + states) dan pelacakan booking">
+        <A id="pay-qris" label="Pembayaran · QRIS" width={1440} height={1002}><PaymentQRIS/></A>
+        <A id="pay-expired" label="Pembayaran · QRIS Kedaluwarsa" width={1440} height={915}><PaymentQRISExpired/></A>
+        <A id="pay-tf" label="Pembayaran · Transfer Bank" width={1440} height={1065}><PaymentTransfer/></A>
+        <A id="pay-tf-sent" label="Pembayaran · Bukti Terkirim" width={1440} height={1065}><PaymentTransfer sent/></A>
+        <A id="pay-m" label="Pembayaran · Mobile" width={390} height={782}><PaymentMobile/></A>
+        <A id="cek-form" label="Cek Booking · Form" width={1440} height={700}><CekForm/></A>
+        <A id="cek-result" label="Cek Booking · Hasil" width={1440} height={1185}><CekResult/></A>
+      </DCSection>
+
+      <DCSection id="admin" title="Admin Panel" subtitle="Login operator & dashboard — desktop 1440 (kerangka panel admin)">
+        <A id="admin-login" label="Admin · Login" width={1440} height={860}><AdminLogin/></A>
+        <A id="admin-login-err" label="Admin · Login (error)" width={1440} height={860}><AdminLoginError/></A>
+        <A id="admin-dash" label="Admin · Dashboard" width={1440} height={1300}><Dashboard/></A>
+      </DCSection>
+
+      <DCSection id="error" title="Error" subtitle="Halaman 404">
+        <A id="404" label="404 · Tidak Ditemukan" width={1440} height={640}><NotFound/></A>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
